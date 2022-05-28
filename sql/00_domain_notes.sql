@@ -1,0 +1,15 @@
+-- Sketch the core relations before choosing PostgreSQL data types.
+--
+-- customer(customer_id, email, display_name, created_at)
+-- category(category_id, parent_id, name)
+-- product(product_id, category_id, sku, name, price, active)
+-- inventory(product_id, quantity, updated_at)
+-- customer_order(order_id, customer_id, status, ordered_at)
+-- order_item(order_id, product_id, quantity, unit_price)
+
+-- Candidate invariants:
+-- * customer email and product SKU are unique
+-- * prices and quantities cannot be negative
+-- * an order item quantity must be positive
+-- * inventory has one row per product
+-- * order status comes from a short, controlled set
