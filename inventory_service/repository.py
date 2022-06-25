@@ -41,3 +41,23 @@ class InventoryRepository:
         with self.connection.cursor(cursor_factory=RealDictCursor) as cursor:
             cursor.execute('SELECT * FROM product_sales_summary ORDER BY revenue DESC')
             return cursor.fetchall()
+
+    def create_order(self, customer_id, items):
+        try:
+            with self.connection.cursor() as cursor:
+                cursor.execute(
+                    'INSERT INTO customer_orders (customer_id) VALUES (%s) RETURNING order_id',
+                    (customer_id,),
+                )
+                order_id = cursor.fetchone()[0]
+                for item in items:
+                    cursor.execute(
+                        '''INSERT INTO order_items (order_id, product_id, quantity, unit_price)
+                           SELECT %s, product_id, %s, price FROM products WHERE product_id = %s''',
+                        (order_id, item['quantity'], item['product_id']),
+                    )
+            self.connection.commit()
+            return order_id
+        except Exception:
+            self.connection.rollback()
+            raise

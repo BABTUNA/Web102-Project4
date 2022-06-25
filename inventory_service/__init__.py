@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 
 from inventory_service.config import Config
 from inventory_service.database import init_database
+from inventory_service.routes import api
 
 
 def create_app(test_config=None):
@@ -12,6 +13,8 @@ def create_app(test_config=None):
 
     if not app.config.get('SKIP_DATABASE'):
         init_database(app)
+
+    app.register_blueprint(api)
 
     @app.get('/health')
     def health():
