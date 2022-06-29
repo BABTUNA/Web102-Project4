@@ -7,6 +7,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - backend
 
@@ -19,9 +21,16 @@ services:
       - "8000:8000"
     depends_on:
       - db
+    volumes:
+      - app_data:/app/var
+      - ./inventory_service:/app/inventory_service:ro
     networks:
       - backend
 
 networks:
   backend:
     driver: bridge
+
+volumes:
+  postgres_data:
+  app_data:
