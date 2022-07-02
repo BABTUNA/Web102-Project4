@@ -1,4 +1,4 @@
-.PHONY: test up down reset
+.PHONY: test up down reset setup
 
 test:
 	pytest -q
@@ -11,3 +11,6 @@ down:
 
 reset:
 	docker compose down --volumes
+
+setup:
+	docker compose --profile tools run --rm setup
